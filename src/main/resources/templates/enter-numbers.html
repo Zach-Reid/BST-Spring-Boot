@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Binary Search Tree</title>
+    <style>
+        body {
+            font-family: monospace;
+            line-height: 1.2em;
+        }
+        .tree-record {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+        pre {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<h2>Create a Binary Search Tree</h2>
+
+<form method="post" action="/process-numbers">
+    <input type="text" name="numbers" placeholder="Enter numbers comma-separated" style="width: 300px;"/>
+    <button type="submit">Submit</button>
+</form>
+
+<form method="get" action="/previous-trees" style="margin-top: 10px;">
+    <button type="submit">Show Previous</button>
+</form>
+
+<h3>Previous Trees</h3>
+<div th:if="${trees != null}">
+    <div th:each="t : ${trees}" class="tree-record">
+        <strong>Input Numbers:</strong> <span th:text="${t.inputNumbers}"></span>
+        <pre th:text="${t.treeJson}"></pre>
+    </div>
+</div>
+
+</body>
+</html>
